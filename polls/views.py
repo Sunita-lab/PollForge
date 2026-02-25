@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Poll
+from .models import Option, Poll
 
 # Create your views here.
 def home(request):
@@ -11,6 +11,17 @@ def home(request):
 def poll_detail(request, poll_id):
     try:
         poll = Poll.objects.get(id=poll_id)
-        return HttpResponse(f"Poll Detail: {poll.title}")
+        options = poll.options.all()
+        options_output = ', '.join([option.text for option in options])
+        return HttpResponse(f"Poll: {poll.title}. Options: {options_output}")
     except Poll.DoesNotExist:
         return HttpResponse("Poll not found", status=404)
+
+from django.shortcuts import get_object_or_404
+
+def vote(request, poll_id, option_id):
+    poll = get_object_or_404(Poll, id=poll_id)
+    option = get_object_or_404(Option, id=option_id, poll=poll)
+    option.votes += 1
+    option.save()
+    return HttpResponse(f"Voted for option: {option.text} in poll: {poll.title}. Total votes: {option.votes}")
