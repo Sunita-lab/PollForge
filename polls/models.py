@@ -9,3 +9,11 @@ class Poll(models.Model):
 
     def __str__(self):
         return self.title
+
+class Option(models.Model):
+    poll = models.ForeignKey(Poll, related_name='options', on_delete=models.CASCADE)
+    text = models.CharField(max_length=200)
+    votes = models.IntegerField(default=0)
+
+    def __str__(self):
+        return self.text
