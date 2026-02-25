@@ -13,7 +13,10 @@ def poll_detail(request, poll_id):
         poll = Poll.objects.get(id=poll_id)
         options = poll.options.all()
         options_output = ', '.join([option.text for option in options])
-        return HttpResponse(f"Poll: {poll.title}. Options: {options_output}")
+        return render(request,"polls/poll_detail.html",{
+                      "poll":poll,
+                       "options":options
+                        })
     except Poll.DoesNotExist:
         return HttpResponse("Poll not found", status=404)
 
