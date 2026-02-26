@@ -43,7 +43,7 @@ def create_poll(request):
 
         poll = Poll.objects.create(title=title, description=description)
 
-        return redirect("poll_detail", poll_id=poll.id)
+        return redirect("add_options", poll_id=poll.id)
 
     return render(request, "polls/create_poll.html")
 
