@@ -35,3 +35,14 @@ def vote(request, poll_id, option_id):
     option.votes += 1
     option.save()
     return redirect('poll_detail', poll_id=poll.id)
+
+def create_poll(request):
+    if request.method == "POST":
+        title = request.POST.get("title")
+        description = request.POST.get("description")
+
+        poll = Poll.objects.create(title=title, description=description)
+
+        return redirect("poll_detail", poll_id=poll.id)
+
+    return render(request, "polls/create_poll.html")
