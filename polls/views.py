@@ -20,7 +20,7 @@ def poll_detail(request, poll_id):
     except Poll.DoesNotExist:
         return HttpResponse("Poll not found", status=404)
 
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 
 def vote(request, poll_id, option_id):
     poll = get_object_or_404(Poll, id=poll_id)
@@ -28,3 +28,10 @@ def vote(request, poll_id, option_id):
     option.votes += 1
     option.save()
     return HttpResponse(f"Voted for option: {option.text} in poll: {poll.title}. Total votes: {option.votes}")
+
+def vote(request, poll_id, option_id):
+    poll = get_object_or_404(Poll, id=poll_id)
+    option = get_object_or_404(Option, id=option_id, poll=poll)
+    option.votes += 1
+    option.save()
+    return redirect('poll_detail', poll_id=poll.id)
