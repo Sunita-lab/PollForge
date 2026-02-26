@@ -1,0 +1,12 @@
+<h1>Results: {{ poll.title }}</h1>
+{% for option in options %}
+<ul>
+  
+    <li>
+      {{ option.text }} — Votes: {{ option.votes }}
+    </li>
+  
+</ul>
+{% endfor %}
+
+<a href="/polls/{{ poll.id }}/">Back to poll</a>

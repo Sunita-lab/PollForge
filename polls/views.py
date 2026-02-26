@@ -65,3 +65,12 @@ def add_options(request, poll_id):
         return redirect("poll_detail", poll_id=poll.id)
 
     return render(request, "polls/add_options.html", {"poll": poll})
+
+def results(request, poll_id):
+    poll = get_object_or_404(Poll, id=poll_id)
+    options = poll.options.all()
+
+    return render(request, "polls/results.html", {
+        "poll": poll,
+        "options": options
+    })
