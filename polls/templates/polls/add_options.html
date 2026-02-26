@@ -1,0 +1,12 @@
+<h1>Add Options for: {{ poll.title }}</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <input type="text" name="option1" placeholder="Option 1" required><br><br>
+  <input type="text" name="option2" placeholder="Option 2" required><br><br>
+  <input type="text" name="option3" placeholder="Option 3"><br><br>
+  <input type="text" name="option4" placeholder="Option 4"><br><br>
+
+  <button type="submit">Save Options</button>
+</form>

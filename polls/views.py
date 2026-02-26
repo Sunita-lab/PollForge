@@ -46,3 +46,22 @@ def create_poll(request):
         return redirect("poll_detail", poll_id=poll.id)
 
     return render(request, "polls/create_poll.html")
+
+def add_options(request, poll_id):
+    poll = get_object_or_404(Poll, id=poll_id)
+
+    if request.method == "POST":
+        options = [
+            request.POST.get("option1"),
+            request.POST.get("option2"),
+            request.POST.get("option3"),
+            request.POST.get("option4"),
+        ]
+
+        for text in options:
+            if text:
+                Option.objects.create(poll=poll, text=text)
+
+        return redirect("poll_detail", poll_id=poll.id)
+
+    return render(request, "polls/add_options.html", {"poll": poll})
